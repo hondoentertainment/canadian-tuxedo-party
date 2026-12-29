@@ -147,14 +147,19 @@
         return response.json();
       })
       .then(function (data) {
-        if (data.closed && data.winner) {
-          voteStatus.innerHTML =
-            "<strong>Voting closed.</strong> Winner: <strong>" +
-            formatContestant(data.winner) +
-            "</strong> (" +
-            data.winner.count +
-            (data.winner.count === 1 ? " vote" : " votes") +
-            ")";
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        if (data.closed && data.winners.length) {
+          voteStatus.textContent =
+            "Voting closed. " +
+            (data.winners.length > 1 ? "Tied: " : "Winner: ") +
+            data.winners.map(formatContestant).join(" and ") +
+            " (" +
+            data.winners[0].count +
+            (data.winners[0].count === 1 ? " vote" : " votes") +
+            (data.winners.length > 1 ? " each)" : ")");
           renderLeaderboard(data.results);
           return;
         }
@@ -220,7 +225,7 @@
         return;
       }
 
-      fetch("/api/poll?admin=1&code=" + encodeURIComponent(adminCode))
+      fetch("/api/poll", { headers: { "x-admin-code": adminCode } })
         .then(function (response) {
           return response.json().then(function (data) {
             if (!response.ok) {

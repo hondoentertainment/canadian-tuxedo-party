@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
 </head>
 <body>
@@ -38,7 +39,7 @@
         <span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="#schedule">Schedule</a></li>
+        <li data-before-party><a href="#schedule">Schedule</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="vote.html">Vote</a></li>
         <li class="nav__group">
@@ -54,9 +55,9 @@
           <details class="nav__drop">
             <summary>Info</summary>
             <ul class="nav__drop-menu">
-              <li><a href="#details">Details</a></li>
-              <li><a href="#dress-code">Dress Code</a></li>
-              <li><a href="#location">Location</a></li>
+              <li data-before-party><a href="#details">Details</a></li>
+              <li data-before-party><a href="#dress-code">Dress Code</a></li>
+              <li data-before-party><a href="#location">Location</a></li>
               <li><a href="#qr">QR Code</a></li>
               <li><a href="#faq">FAQ</a></li>
               <li><a href="poll.html">Next Party Poll</a></li>
@@ -130,13 +131,13 @@
             <a class="btn btn--primary" href="ice-breaker.html">Ice Breakers</a>
             <a class="btn btn--secondary" href="name-that-canadian.html">Name That Canadian</a>
             <a class="btn btn--secondary" href="gallery.html">Photo Gallery</a>
-            <a class="btn btn--secondary" href="#location">Get Directions</a>
+            <a class="btn btn--secondary" href="#location" data-before-party>Get Directions</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--details" id="details">
+    <section class="section section--details" id="details" data-before-party>
       <div class="container">
         <header class="section__header">
           <h2>Party Details</h2>
@@ -165,7 +166,7 @@
       </div>
     </section>
 
-    <section class="section section--schedule" id="schedule">
+    <section class="section section--schedule" id="schedule" data-before-party>
       <div class="container">
         <header class="section__header">
           <h2>Evening Schedule</h2>
@@ -269,7 +270,7 @@
       </div>
     </section>
 
-    <section class="section section--dress" id="dress-code">
+    <section class="section section--dress" id="dress-code" data-before-party>
       <div class="container dress-layout">
         <div class="dress-copy">
           <header class="section__header section__header--left">
@@ -300,16 +301,16 @@
 
     <section class="section section--location" id="location">
       <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-before-party>
           <h2>Location</h2>
           <p>Enter on the Woodlawn side.</p>
         </header>
-        <div class="location-banner">
+        <div class="location-banner" data-before-party>
           <div class="location-arrow" aria-hidden="true">
             <span class="location-arrow__text">Enter on Woodlawn Side</span>
           </div>
         </div>
-        <div class="location-grid">
+        <div class="location-grid" data-before-party>
           <div class="location-info">
             <h3>Getting There</h3>
             <p>
@@ -344,7 +345,7 @@
 
         <aside class="qr-promo qr-block" id="qr" data-qr-block>
           <div class="qr-promo__copy">
-            <h3>Scan at the Door</h3>
+            <h3>Scan to Share</h3>
             <p>
               Point your camera here for games, photo uploads, best dressed voting, and party FAQ —
               no app download needed.
@@ -376,10 +377,10 @@
       <div class="container">
         <header class="section__header">
           <h2>FAQ</h2>
-          <p>Quick answers before you double down on denim.</p>
+          <p>Quick answers about this party and the next one.</p>
         </header>
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">How do I invite someone up?</summary>
             <div class="faq-item__answer">
               <p>
@@ -387,13 +388,13 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Where are the bathrooms?</summary>
             <div class="faq-item__answer">
               <p>Bathrooms are located in the <strong>lobby</strong> and in <strong>apartment 327</strong>.</p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">How do I vote for best dressed?</summary>
             <div class="faq-item__answer">
               <p>
@@ -402,7 +403,7 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Are there prizes for best dressed?</summary>
             <div class="faq-item__answer">
               <p>Yes — there are prizes for the <strong>best dressed</strong>. <a href="vote.html">Vote by contestant number</a> before 9 PM. Bring your A-game denim.</p>
@@ -414,7 +415,7 @@
               <p>They might! Kyle and Jeremy can help plan your next party — <strong>if you ask them nice</strong>.</p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">What about food allergies?</summary>
             <div class="faq-item__answer">
               <p>
@@ -460,7 +461,6 @@
   </footer>
 
   <script src="js/nav.js"></script>
-  <script src="js/config.js"></script>
   <script src="js/qr.js"></script>
   <script src="js/main.js"></script>
 </body>

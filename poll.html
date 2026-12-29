@@ -29,7 +29,7 @@
         <span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="index.html#schedule">Schedule</a></li>
+        <li data-before-party><a href="index.html#schedule">Schedule</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="vote.html">Vote</a></li>
         <li class="nav__group">
@@ -45,9 +45,9 @@
           <details class="nav__drop">
             <summary>Info</summary>
             <ul class="nav__drop-menu">
-              <li><a href="index.html#details">Details</a></li>
-              <li><a href="index.html#dress-code">Dress Code</a></li>
-              <li><a href="index.html#location">Location</a></li>
+              <li data-before-party><a href="index.html#details">Details</a></li>
+              <li data-before-party><a href="index.html#dress-code">Dress Code</a></li>
+              <li data-before-party><a href="index.html#location">Location</a></li>
               <li><a href="index.html#qr">QR Code</a></li>
               <li><a href="index.html#faq">FAQ</a></li>
               <li><a href="poll.html" aria-current="page">Next Party Poll</a></li>
@@ -69,7 +69,7 @@
           </p>
           <h1 class="poll-hero__title">Next Party Poll</h1>
           <p class="poll-hero__lead">
-            Pick the August and September dates that work for you, and tell us how the May party went.
+            Pick the dates that work for you, and tell us how the last party went.
           </p>
         </header>
       </div>
@@ -87,95 +87,13 @@
             <input type="email" id="poll-email" name="email" autocomplete="email" placeholder="you@example.com">
           </div>
 
-          <fieldset class="poll-fieldset">
-            <legend class="poll-fieldset__legend">August 2026 — pick all dates that work</legend>
-            <div class="poll-dates">
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, August 1, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">1</span>
-                  <span class="poll-date__month">August</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, August 8, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">8</span>
-                  <span class="poll-date__month">August</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, August 15, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">15</span>
-                  <span class="poll-date__month">August</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, August 22, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">22</span>
-                  <span class="poll-date__month">August</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, August 29, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">29</span>
-                  <span class="poll-date__month">August</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="poll-fieldset">
-            <legend class="poll-fieldset__legend">September 2026 — pick all dates that work</legend>
-            <div class="poll-dates">
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, September 5, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">5</span>
-                  <span class="poll-date__month">September</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, September 12, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">12</span>
-                  <span class="poll-date__month">September</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, September 19, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">19</span>
-                  <span class="poll-date__month">September</span>
-                </span>
-              </label>
-              <label class="poll-date">
-                <input type="checkbox" name="dates" value="Saturday, September 26, 2026">
-                <span class="poll-date__card">
-                  <span class="poll-date__day">Sat</span>
-                  <span class="poll-date__num">26</span>
-                  <span class="poll-date__month">September</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
+          <div id="poll-months"><noscript>Turn on JavaScript to pick dates.</noscript></div>
 
           <fieldset class="poll-fieldset poll-fieldset--inline">
             <legend class="poll-fieldset__legend">Other options</legend>
             <label class="poll-option">
-              <input type="checkbox" name="dates" value="Any August or September weekend works">
-              <span>Any August or September weekend works for me</span>
+              <input type="checkbox" name="dates" value="Any of these Saturdays works">
+              <span>Any of these Saturdays works for me</span>
             </label>
             <label class="poll-option">
               <input type="checkbox" name="dates" value="None of these work">
@@ -184,7 +102,7 @@
           </fieldset>
 
           <div class="form-row">
-            <label for="poll-feedback">How did the May party go?</label>
+            <label for="poll-feedback">How did the last party go?</label>
             <textarea id="poll-feedback" name="feedback" rows="4" placeholder="What worked, what didn't, song requests for next time…"></textarea>
           </div>
 
@@ -203,7 +121,9 @@
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/poll-dates.js"></script>
   <script src="js/poll.js"></script>
 </body>
 </html>
