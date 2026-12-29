@@ -5,6 +5,17 @@
   var closeTime = window.CTP ? window.CTP.VOTE_CLOSE_TIME : "2026-05-30T21:00:00-07:00";
   var maxNumber = window.CTP && window.CTP.VOTE_MAX_NUMBER ? window.CTP.VOTE_MAX_NUMBER : 99;
 
+  var DEVICE_KEY = "ctp-device-id";
+
+  function deviceId() {
+    var id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  }
+
   var form = document.getElementById("vote-form");
   var status = document.getElementById("vote-status");
   var resultsEl = document.getElementById("vote-results");
@@ -15,6 +26,9 @@
   var winnerName = document.getElementById("vote-winner-name");
   var winnerCount = document.getElementById("vote-winner-count");
   var voteOpenNote = document.getElementById("vote-open-note");
+  var resultsTitle = document.getElementById("vote-results-title");
+  var leadEl = document.getElementById("vote-lead");
+  var refreshTimer = null;
   var numberInput = document.getElementById("vote-number");
 
   if (numberInput) {
@@ -60,17 +74,29 @@
     }
 
     if (form) {
-      form.classList.add("is-closed");
+      form.classList.add("is-closed", "is-hidden");
     }
+
+    if (resultsTitle) {
+      resultsTitle.textContent = "Final Results";
+    }
+
+    if (leadEl) {
+      leadEl.textContent = "Voting is closed. Here is how the denim ranked.";
+    }
+
+    clearInterval(refreshTimer);
 
     if (submitBtn) {
       submitBtn.disabled = true;
     }
 
-    if (winnerEl && data.winner) {
-      winnerName.textContent = formatContestant(data.winner);
+    if (winnerEl && (data.winners || []).length) {
+      winnerName.textContent = data.winners.map(formatContestant).join(" & ");
       winnerCount.textContent =
-        data.winner.count + (data.winner.count === 1 ? " vote" : " votes");
+        data.winners[0].count +
+        (data.winners[0].count === 1 ? " vote" : " votes") +
+        (data.winners.length > 1 ? " each — a tie!" : "");
       winnerEl.classList.remove("is-hidden");
     }
 
@@ -103,16 +129,17 @@
 
     results.forEach(function (item, index) {
       var row = document.createElement("li");
-      row.className = "vote-result" + (data.closed && index === 0 ? " vote-result--winner" : "");
-      row.innerHTML =
-        '<span class="vote-result__rank">' +
-        (index + 1) +
-        '</span><span class="vote-result__name">' +
-        formatContestant(item) +
-        '</span><span class="vote-result__count">' +
-        item.count +
-        (item.count === 1 ? " vote" : " votes") +
-        "</span>";
+      row.className = "vote-result" + (data.closed && item.count === results[0].count ? " vote-result--winner" : "");
+      [
+        ["rank", index + 1],
+        ["name", formatContestant(item)],
+        ["count", item.count + (item.count === 1 ? " vote" : " votes")],
+      ].forEach(function (cell) {
+        var span = document.createElement("span");
+        span.className = "vote-result__" + cell[0];
+        span.textContent = cell[1];
+        row.appendChild(span);
+      });
       resultsList.appendChild(row);
     });
 
@@ -122,12 +149,15 @@
   function loadResults() {
     return fetch("/api/vote")
       .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Results unavailable");
+        }
         return response.json();
       })
       .then(renderResults)
       .catch(function () {
         if (resultsTotal) {
-          resultsTotal.textContent = "Live results unavailable offline.";
+          resultsTotal.textContent = "Results are not available right now.";
         }
       });
   }
@@ -175,7 +205,7 @@
       fetch("/api/vote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ voter: voter, number: number }),
+        body: JSON.stringify({ voter: voter, number: number, deviceId: deviceId() }),
       })
         .then(function (response) {
           return response.json().then(function (data) {
@@ -200,6 +230,6 @@
     });
   }
 
+  refreshTimer = setInterval(loadResults, 15000);
   loadResults();
-  setInterval(loadResults, 15000);
 })();

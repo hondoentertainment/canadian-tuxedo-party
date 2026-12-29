@@ -29,7 +29,7 @@
         <span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="index.html#schedule">Schedule</a></li>
+        <li data-before-party><a href="index.html#schedule">Schedule</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="vote.html" aria-current="page">Vote</a></li>
         <li class="nav__group">
@@ -45,9 +45,9 @@
           <details class="nav__drop">
             <summary>Info</summary>
             <ul class="nav__drop-menu">
-              <li><a href="index.html#details">Details</a></li>
-              <li><a href="index.html#dress-code">Dress Code</a></li>
-              <li><a href="index.html#location">Location</a></li>
+              <li data-before-party><a href="index.html#details">Details</a></li>
+              <li data-before-party><a href="index.html#dress-code">Dress Code</a></li>
+              <li data-before-party><a href="index.html#location">Location</a></li>
               <li><a href="index.html#qr">QR Code</a></li>
               <li><a href="index.html#faq">FAQ</a></li>
               <li><a href="poll.html">Next Party Poll</a></li>
@@ -68,7 +68,7 @@
             <span class="star" aria-hidden="true">★</span>
           </p>
           <h1 class="poll-hero__title">Best Dressed Vote</h1>
-          <p class="poll-hero__lead">
+          <p class="poll-hero__lead" id="vote-lead">
             Vote for the boldest Canadian tuxedo by contestant number — one vote per device.
           </p>
           <p class="vote-open-note is-hidden" id="vote-open-note"></p>
@@ -109,7 +109,7 @@
 
         <div class="vote-results is-hidden" id="vote-results">
           <header class="vote-results__header">
-            <h2>Live Results</h2>
+            <h2 id="vote-results-title">Live Results</h2>
             <p id="vote-results-total">Loading results…</p>
           </header>
           <ol class="vote-results__list" id="vote-results-list"></ol>

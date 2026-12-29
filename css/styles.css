@@ -2473,3 +2473,12 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Invite-only parts of a page, once the night has passed. See js/config.js. */
+.party-over [data-before-party] {
+  display: none !important;
+}
+
+.admin-panel h2 {
+  margin: 2rem 0 1rem;
+}

@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import sys
 import urllib.error
@@ -56,14 +55,11 @@ def main() -> int:
         if not ok:
             failed += 1
 
-    status, body = fetch(
-        f"{BASE}/api/poll",
-        data=json.dumps({"dates": ["smoke-test"], "name": "Smoke Test"}).encode(),
-        method="POST",
-        headers={"Content-Type": "application/json"},
-    )
-    ok = status == 200 and json.loads(body).get("ok")
-    print(f"{'OK' if ok else 'FAIL'} {status} POST /api/poll")
+    # Reading the poll without a code must be refused. Nothing is submitted, so
+    # the check leaves no fake answers among the guests' ones.
+    status, _ = fetch(f"{BASE}/api/poll")
+    ok = status == 401
+    print(f"{'OK' if ok else 'FAIL'} {status} /api/poll refuses without a code")
     if not ok:
         failed += 1
 

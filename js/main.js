@@ -55,7 +55,7 @@
     if (partyNightEl) {
       partyNightEl.querySelector(".party-night__heading").textContent = "Keep the Party Going";
       partyNightEl.querySelector(".party-night__lead").textContent =
-        "Upload photos, vote for best dressed, and tell us when to do it all again.";
+        "Browse the photos, see who won best dressed, and tell us when to do it all again.";
     }
   }
 

@@ -136,6 +136,9 @@
   function loadPhotos() {
     return fetch("/api/photos")
       .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Gallery unavailable");
+        }
         return response.json();
       })
       .then(function (data) {
