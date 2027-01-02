@@ -30,9 +30,14 @@
   var leadEl = document.getElementById("vote-lead");
   var refreshTimer = null;
   var numberInput = document.getElementById("vote-number");
+  var runway = document.getElementById("vote-runway");
+  var runwayLooks = document.getElementById("vote-runway-looks");
+  var winnerLooks = document.getElementById("vote-winner-looks");
+  var looks = {};
 
   if (numberInput) {
     numberInput.max = String(maxNumber);
+    numberInput.addEventListener("input", markChosen);
   }
 
   function formatContestant(item) {
@@ -40,6 +45,55 @@
       return "#" + item.number;
     }
     return item.nominee || "Unknown";
+  }
+
+  function showRunway(photos) {
+    looks = window.CTP_LOOKS.byNumber(photos);
+    var numbers = window.CTP_LOOKS.numbers(looks);
+    if (!runway || !numbers.length) {
+      return;
+    }
+    runwayLooks.textContent = "";
+    numbers.forEach(function (number) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "runway__look";
+      button.dataset.number = String(number);
+      button.setAttribute("aria-pressed", "false");
+      var img = document.createElement("img");
+      img.src = looks[number].url;
+      img.alt = looks[number].caption || "";
+      img.loading = "lazy";
+      var label = document.createElement("span");
+      label.textContent = "#" + number;
+      button.append(img, label);
+      button.addEventListener("click", function () {
+        numberInput.value = String(number);
+        markChosen();
+      });
+      runwayLooks.appendChild(button);
+    });
+    markChosen();
+    runway.classList.remove("is-hidden");
+  }
+
+  function markChosen() {
+    runwayLooks.querySelectorAll("button").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.number === numberInput.value));
+    });
+  }
+
+  function showWinnerLooks(winners) {
+    winnerLooks.textContent = "";
+    winners.forEach(function (winner) {
+      if (!looks[winner.number]) {
+        return;
+      }
+      var img = document.createElement("img");
+      img.src = looks[winner.number].url;
+      img.alt = "Contestant number " + winner.number;
+      winnerLooks.appendChild(img);
+    });
   }
 
   function setStatus(message, type) {
@@ -97,6 +151,7 @@
         data.winners[0].count +
         (data.winners[0].count === 1 ? " vote" : " votes") +
         (data.winners.length > 1 ? " each — a tie!" : "");
+      showWinnerLooks(data.winners);
       winnerEl.classList.remove("is-hidden");
     }
 
@@ -231,5 +286,15 @@
   }
 
   refreshTimer = setInterval(loadResults, 15000);
-  loadResults();
+  fetch("/api/photos")
+    .then(function (response) {
+      return response.ok ? response.json() : { photos: [] };
+    })
+    .then(function (data) {
+      showRunway(data.photos || []);
+    })
+    .catch(function () {
+      /* Voting by number still works without the photos. */
+    })
+    .then(loadResults);
 })();

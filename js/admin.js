@@ -60,7 +60,8 @@
     var body = document.createElement("div");
     body.className = "admin-card__body";
     var title = document.createElement("h3");
-    title.textContent = (isVideo ? "Video · " : "") + photo.name;
+    title.textContent =
+      (photo.contestant != null ? "#" + photo.contestant + " · " : "") + (isVideo ? "Video · " : "") + photo.name;
     body.appendChild(title);
     if (photo.caption) {
       var caption = document.createElement("p");

@@ -1,4 +1,4 @@
-const CACHE = "ctp-v10";
+const CACHE = "ctp-v11";
 const ASSETS = [
   "/",
   "/index.html",
@@ -19,6 +19,8 @@ const ASSETS = [
   "/gallery.html",
   "/js/gallery.js",
   "/js/slideshow.js",
+  "/js/looks.js",
+  "/assets/qr-vote.svg",
   "/vote.html",
   "/host.html",
   "/poll-results.html",

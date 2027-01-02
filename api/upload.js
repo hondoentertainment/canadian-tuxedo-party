@@ -91,6 +91,7 @@ async function handleMultipartUpload(request) {
     url: blob.url,
     name: formData.get("name"),
     caption: formData.get("caption"),
+    contestant: formData.get("contestant"),
     contentType,
   });
 

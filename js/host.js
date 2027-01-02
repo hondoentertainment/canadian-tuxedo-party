@@ -21,7 +21,8 @@
     "Print contestant number tags and hand out at the door",
     "Test gallery upload on phone over cellular",
     "Test Best Dressed vote by contestant number on phone",
-    "Open photo slideshow on the TV",
+    "Open the TV page: photos, the vote, and the winner at closing time",
+    "Ask contestants to add a photo with their number",
     "Bookmark Name That Canadian full-screen for TV",
   ];
 
