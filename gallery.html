@@ -10,9 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="dns-prefetch" href="https://esm.sh">
   <link rel="dns-prefetch" href="https://vercel.com">
-  <link rel="modulepreload" href="https://esm.sh/@vercel/blob@0.27.3/client?target=es2020">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
 </head>
@@ -75,7 +73,7 @@
             Party photos are live — upload photos or videos and browse everything everyone shared from the night.
           </p>
           <div class="embed-toolbar">
-            <a class="btn btn--secondary" href="slideshow.html">Open TV Slideshow</a>
+            <a class="btn btn--secondary" href="slideshow.html">Open on the TV</a>
           </div>
         </header>
       </div>
@@ -94,6 +92,12 @@
           <div class="form-row">
             <label for="gallery-caption">Caption (optional)</label>
             <input type="text" id="gallery-caption" name="caption" maxlength="200" placeholder="Best double denim of the night">
+          </div>
+
+          <div class="form-row">
+            <label for="gallery-contestant">Contestant number (optional)</label>
+            <input type="number" id="gallery-contestant" name="contestant" inputmode="numeric" min="1" max="99" placeholder="e.g. 7">
+            <p class="form-hint">Competing for Best Dressed? Your number puts this photo on the runway and the TV.</p>
           </div>
 
           <div class="form-row">

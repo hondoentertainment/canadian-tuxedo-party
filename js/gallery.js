@@ -360,7 +360,9 @@
       var meta = document.createElement("span");
       meta.className = "gallery-item__meta";
       meta.textContent =
-        (mediaTypeFor(photo) === "video" ? "Video · " : "") + photo.name;
+        (photo.contestant != null ? "#" + photo.contestant + " · " : "") +
+        (mediaTypeFor(photo) === "video" ? "Video · " : "") +
+        photo.name;
 
       item.appendChild(createMediaElement(photo, true));
       item.appendChild(meta);
@@ -566,11 +568,12 @@
     });
   }
 
-  function uploadViaServer(file, name, caption) {
+  function uploadViaServer(file, name, caption, contestant) {
     var formData = new FormData();
     formData.append("file", file, file.name || "upload");
     formData.append("name", name);
     formData.append("caption", caption);
+    formData.append("contestant", contestant);
 
     return fetch("/api/upload", {
       method: "POST",
@@ -578,7 +581,7 @@
     }).then(parseUploadResponse);
   }
 
-  function registerGalleryUpload(blob, file, name, caption) {
+  function registerGalleryUpload(blob, file, name, caption, contestant) {
     return fetch("/api/gallery-register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -587,11 +590,12 @@
         contentType: fileContentType(file),
         name: name,
         caption: caption,
+        contestant: contestant,
       }),
     }).then(parseUploadResponse);
   }
 
-  function uploadViaClient(file, name, caption) {
+  function uploadViaClient(file, name, caption, contestant) {
     return loadBlobClient()
       .then(function (mod) {
         return mod.upload(safeUploadPath(file), file, {
@@ -602,20 +606,27 @@
         });
       })
       .then(function (blob) {
-        return registerGalleryUpload(blob, file, name, caption);
+        return registerGalleryUpload(blob, file, name, caption, contestant);
       });
   }
 
-  function uploadRemote(file, name, caption) {
+  function uploadRemote(file, name, caption, contestant) {
     if (isVideoFile(file) || file.size > SERVER_MAX_BYTES) {
-      return uploadViaClient(file, name, caption);
+      return uploadViaClient(file, name, caption, contestant);
     }
-    return uploadViaServer(file, name, caption).catch(function (error) {
+    return uploadViaServer(file, name, caption, contestant).catch(function (error) {
       if (error.code === "USE_CLIENT_UPLOAD") {
-        return uploadViaClient(file, name, caption);
+        return uploadViaClient(file, name, caption, contestant);
       }
       throw error;
     });
+  }
+
+  if (form && window.CTP) {
+    form.contestant.max = String(window.CTP.VOTE_MAX_NUMBER);
+    if (new URLSearchParams(window.location.search).has("look")) {
+      form.contestant.focus();
+    }
   }
 
   if (form) {
@@ -629,6 +640,11 @@
 
       var name = form.name.value.trim() || "Anonymous";
       var caption = form.caption.value.trim();
+      var contestant = form.contestant.value.trim();
+      if (!form.contestant.checkValidity()) {
+        setStatus("A contestant number is between 1 and " + form.contestant.max + ".", "error");
+        return;
+      }
       var uploadLabel = isVideoFile(selectedFile) ? "video" : "photo";
 
       submitBtn.disabled = true;
@@ -649,7 +665,7 @@
               } else {
                 setStatus("Uploading your " + uploadLabel + "…");
               }
-              return uploadRemote(prepared, name, caption);
+              return uploadRemote(prepared, name, caption, contestant);
             });
         })
         .then(function (data) {

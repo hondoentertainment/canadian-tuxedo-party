@@ -35,7 +35,9 @@ The poll offers the coming Saturdays in `POLL_MONTHS` (`js/config.js`), so its d
 ## What's included
 
 - Hero with poster, countdown, QR code, and post-party mode
-- **At the Party** hub — gallery, games, votes, and TV slideshow
+- **At the Party** hub — gallery, games, votes, and the TV page
+- **The runway**: contestants add a photo with their number, and guests tap a look to vote
+- **The TV** (`slideshow.html`): photos as they arrive, a scan-to-vote card with the time left, and a countdown to the winner when voting closes
 - Photo gallery, where the host can take any photo down, with optional approval before photos show
 - Best Dressed vote **by contestant number** (closes 9 PM party night, one vote per name and phone, shows the winner or a tie)
 - Printable contestant number tags

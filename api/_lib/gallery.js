@@ -1,6 +1,7 @@
 import { isModerationEnabled } from "./admin.js";
 import { cleanText, saveRecord } from "./store.js";
 import { mediaTypeFor } from "./upload-config.js";
+import { getMaxNumber, parseContestantNumber } from "./votes.js";
 
 /** The newest record for each photo, with an approved copy beating a pending one. */
 export function dedupePhotos(photos) {
@@ -25,13 +26,20 @@ export function visiblePhotos(photos, moderated = isModerationEnabled()) {
     .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
 }
 
-export async function saveGalleryEntry({ id, url, name, caption, contentType }) {
+/** A wrong number leaves the photo in the gallery, just not on the runway. */
+function contestantNumber(value) {
+  const number = parseContestantNumber(value);
+  return number >= 1 && number <= getMaxNumber() ? number : null;
+}
+
+export async function saveGalleryEntry({ id, url, name, caption, contentType, contestant }) {
   const pending = isModerationEnabled();
   const photo = {
     id,
     url,
     name: cleanText(name, 80) || "Anonymous",
     caption: cleanText(caption, 200),
+    contestant: contestantNumber(contestant),
     contentType,
     mediaType: mediaTypeFor(contentType),
     uploadedAt: new Date().toISOString(),

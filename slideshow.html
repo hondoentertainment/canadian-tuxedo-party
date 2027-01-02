@@ -6,6 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1e3354">
   <title>Photo Slideshow | Canadian Tuxedo Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
 </head>
@@ -16,6 +19,22 @@
       <img class="slideshow__image is-hidden" id="slideshow-image" alt="">
       <video class="slideshow__video is-hidden" id="slideshow-video" playsinline muted controls></video>
       <div class="slideshow__caption is-hidden" id="slideshow-caption"></div>
+      <section class="tv-card is-hidden" id="slideshow-vote">
+        <p class="tv-card__eyebrow">Best Dressed Vote</p>
+        <h1 class="tv-card__title" id="slideshow-vote-time"></h1>
+        <div class="tv-card__looks" id="slideshow-vote-looks"></div>
+        <div class="tv-card__scan">
+          <img src="assets/qr-vote.svg" alt="QR code for the voting page" width="220" height="220">
+          <p><strong>Scan to vote</strong><span id="slideshow-vote-count"></span></p>
+        </div>
+      </section>
+      <section class="tv-card tv-card--winner is-hidden" id="slideshow-winner" aria-live="polite">
+        <p class="tv-card__eyebrow" id="slideshow-winner-title"></p>
+        <h1 class="tv-card__winner" id="slideshow-winner-name"></h1>
+        <div class="tv-card__looks" id="slideshow-winner-looks"></div>
+        <p class="tv-card__count" id="slideshow-winner-count"></p>
+        <div class="tv-card__leaves" aria-hidden="true"><i>🍁</i><i>🍁</i><i>🍁</i><i>🍁</i><i>🍁</i><i>🍁</i><i>🍁</i><i>🍁</i></div>
+      </section>
     </div>
     <div class="slideshow__hud no-print">
       <p class="slideshow__brand">Canadian Tuxedo Party · Photo Slideshow</p>
@@ -30,6 +49,7 @@
     </div>
   </main>
 
+  <script src="js/looks.js"></script>
   <script src="js/slideshow.js"></script>
 </body>
 </html>

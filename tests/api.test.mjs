@@ -146,3 +146,13 @@ test("a small photo uploads through the server and a page does not", async () =>
   assert.equal((await send(new File(["x"], "a.jpg", { type: "image/jpeg" }))).status, 200);
   assert.equal((await json(get(photos))).photos[0].name, "Lee");
 });
+
+test("a photo can carry a contestant number, and a bad one is dropped", async () => {
+  const add = (contestant) => post(register, { url: BLOB, contentType: "image/jpeg", name: "Dana", contestant });
+  for (const value of [7, "12", "", "7abc", 0, 100, undefined]) {
+    assert.equal((await add(value)).status, 200, String(value));
+  }
+  const numbers = (await json(get(photos))).photos.map((photo) => photo.contestant);
+  assert.deepEqual(numbers.filter((n) => n !== null).sort(), [12, 7]);
+  assert.equal(numbers.length, 7);
+});

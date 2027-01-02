@@ -35,6 +35,7 @@ export async function POST(request) {
         url,
         name: body.name,
         caption: body.caption,
+        contestant: body.contestant,
         contentType,
       })
     );

@@ -80,6 +80,7 @@
       <div class="container">
         <div class="vote-winner is-hidden" id="vote-winner" role="status" aria-live="polite">
           <p class="vote-winner__eyebrow">Best Dressed Winner</p>
+          <div class="vote-winner__looks" id="vote-winner-looks"></div>
           <p class="vote-winner__name" id="vote-winner-name"></p>
           <p class="vote-winner__count" id="vote-winner-count"></p>
         </div>
@@ -89,6 +90,11 @@
             <label for="vote-voter">Your name</label>
             <input type="text" id="vote-voter" name="voter" autocomplete="name" required placeholder="Your name">
           </div>
+          <fieldset class="runway is-hidden" id="vote-runway">
+            <legend>The runway</legend>
+            <p class="form-hint">Tap a look to vote for it, or type a number below.</p>
+            <div class="runway__looks" id="vote-runway-looks"></div>
+          </fieldset>
           <div class="form-row">
             <label for="vote-number">Contestant number</label>
             <input
@@ -101,7 +107,7 @@
               required
               placeholder="e.g. 7"
             >
-            <p class="form-hint">Enter the number on their name tag or sticker. Hosts can <a href="numbers.html">print number tags</a>.</p>
+            <p class="form-hint">Enter the number on their name tag or sticker. Competing? <a href="gallery.html?look=1">Add a photo of your look</a> so people can find you.</p>
           </div>
           <button class="btn btn--primary btn--full" type="submit" id="vote-submit">Submit Vote</button>
           <p class="form-note" id="vote-status" role="status" aria-live="polite"></p>
@@ -128,6 +134,7 @@
 
   <script src="js/nav.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/looks.js"></script>
   <script src="js/vote.js"></script>
 </body>
 </html>

@@ -2482,3 +2482,225 @@ a:hover {
 .admin-panel h2 {
   margin: 2rem 0 1rem;
 }
+
+/* Best Dressed runway, on the vote page */
+
+.runway {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.runway legend {
+  padding: 0;
+  font-weight: 700;
+  color: var(--denim);
+}
+
+.runway__looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.runway__look {
+  position: relative;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--denim-dark);
+  cursor: pointer;
+}
+
+.runway__look img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.runway__look span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.35rem;
+  background: rgba(15, 24, 40, 0.85);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.runway__look[aria-pressed="true"] {
+  border-color: var(--stitch);
+}
+
+.runway__look[aria-pressed="true"] span {
+  background: var(--stitch);
+  color: var(--denim-dark);
+}
+
+.runway__look:focus-visible {
+  outline: 3px solid var(--denim-light);
+  outline-offset: 2px;
+}
+
+.is-voted .runway {
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.vote-winner__looks {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.vote-winner__looks img {
+  width: min(45%, 220px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 3px solid var(--stitch);
+  border-radius: var(--radius);
+}
+
+/* Cards between photos on the TV */
+
+.tv-card {
+  position: relative;
+  width: min(94vw, 1300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vh, 2rem);
+  text-align: center;
+}
+
+.tv-card.is-hidden {
+  display: none;
+}
+
+.tv-card__eyebrow {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--stitch-light);
+}
+
+.tv-card__title,
+.tv-card__winner {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1;
+  color: var(--white);
+}
+
+.tv-card__title {
+  font-size: clamp(2rem, 6vw, 5.5rem);
+}
+
+.tv-card__winner {
+  font-size: clamp(5rem, 16vw, 13rem);
+}
+
+.tv-card__looks {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.tv-card__looks figure {
+  position: relative;
+  margin: 0;
+}
+
+.tv-card__looks img {
+  display: block;
+  height: clamp(130px, 30vh, 380px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 4px solid var(--stitch);
+  border-radius: var(--radius);
+}
+
+.tv-card--winner .tv-card__looks img {
+  height: clamp(160px, 42vh, 560px);
+}
+
+.tv-card__looks figcaption {
+  position: absolute;
+  inset: auto 4px 4px;
+  background: rgba(15, 24, 40, 0.85);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.tv-card--winner figcaption {
+  display: none;
+}
+
+.tv-card__scan {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.tv-card__scan img {
+  width: clamp(120px, 22vh, 260px);
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.tv-card__scan p {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 2rem);
+}
+
+.tv-card__scan strong,
+.tv-card__scan span {
+  display: block;
+}
+
+.tv-card__count {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.tv-card__leaves {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+.is-revealed .tv-card__leaves {
+  display: block;
+}
+
+.tv-card__leaves i {
+  position: absolute;
+  top: -4rem;
+  font-size: 3rem;
+  font-style: normal;
+  animation: leaf-fall 7s linear infinite;
+}
+
+.tv-card__leaves i:nth-child(1) { left: 5%; }
+.tv-card__leaves i:nth-child(2) { left: 18%; animation-delay: -2s; }
+.tv-card__leaves i:nth-child(3) { left: 31%; animation-delay: -5s; }
+.tv-card__leaves i:nth-child(4) { left: 44%; animation-delay: -1s; }
+.tv-card__leaves i:nth-child(5) { left: 57%; animation-delay: -4s; }
+.tv-card__leaves i:nth-child(6) { left: 70%; animation-delay: -3s; }
+.tv-card__leaves i:nth-child(7) { left: 83%; animation-delay: -6s; }
+.tv-card__leaves i:nth-child(8) { left: 94%; animation-delay: -2.5s; }
+
+@keyframes leaf-fall {
+  to { transform: translateY(calc(100vh + 8rem)) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-card__leaves i { animation: none; top: 1rem; }
+}
